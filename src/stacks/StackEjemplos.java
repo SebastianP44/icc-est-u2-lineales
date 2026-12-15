@@ -6,10 +6,10 @@ import models.Person;
 
 public class StackEjemplos {
     public StackEjemplos(){
-        // runEjemplo1();
-        // runEjemplo2();
-        // runEjemplo3();
-        // runEjemplo4();
+         runEjemplo1();
+         runEjemplo2();
+         runEjemplo3();
+         runEjemplo4();
         
         
     }
