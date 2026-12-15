@@ -8,8 +8,8 @@ public class StackEjemplos {
     public StackEjemplos(){
         // runEjemplo1();
         // runEjemplo2();
-        // unEjemplo3();
-        runEjemplo4();
+        // runEjemplo3();
+        // runEjemplo4();
         
         
     }
