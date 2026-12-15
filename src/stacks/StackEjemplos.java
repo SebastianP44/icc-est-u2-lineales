@@ -1,4 +1,4 @@
-package lineales;
+package stacks;
 
 import java.util.Stack;
 
@@ -8,23 +8,56 @@ public class StackEjemplos {
     public StackEjemplos(){
         // runEjemplo1();
         // runEjemplo2();
-        runEjemplo3();
+        // unEjemplo3();
         runEjemplo4();
         
         
     }
     private void runEjemplo4() {
-        System.out.println( "\nE4 -> Validador");
-        String c = "(()[]";
-        Stack s = new Stack<>();
-        for(char | : c){
-            if(c == "(" || c == "[" );
-            s.push(c);
-            if(c == ")"|| c == "]");
-            u = s.pop();
+        System.out.println("\nE4 -> Validador de signos ");
+        String[] expresiones = {
+                "(a+b)",
+                "(a+b}",
+                "[a+b)",
+                "{(a)+(a+b)}",
+                "{(a)+(a+b)]",
+                "([a]+{a+b})",
+                "([a+{a+b})"
+        };
+
+        for (String expresion : expresiones) {
+            System.out.println(expresion + " -> "
+                    + (isValidExpression(expresion) ? "TRUE" : "FALSE"));
+        }
+    }
+
+    private boolean isValidExpression(String expression) {
+        Stack<Character> stack = new Stack<>();
+
+        for (char character : expression.toCharArray()) {
+            if (character == '(' || character == '[' || character == '{') {
+                stack.push(character);
+            } else if (character == ')' || character == ']' || character == '}') {
+                if (stack.isEmpty()) {
+                    return false;
+                }
+
+                char opening = stack.pop();
+                if (!isMatchingPair(opening, character)) {
+                    return false;
+                }
+            }
         }
 
+        return stack.isEmpty();
     }
+
+    private boolean isMatchingPair(char opening, char closing) {
+        return (opening == '(' && closing == ')')
+                || (opening == '[' && closing == ']')
+                || (opening == '{' && closing == '}');
+    }
+        
     private void runEjemplo3() {
         System.out.println( "\nE3 ->Stack de Obetos");
         Stack<Person> stack = new Stack<>();
@@ -78,5 +111,4 @@ public class StackEjemplos {
         System.out.println("New top " + stack[size -1]);
         System.out.println("Tamanio " + stack.length);
     }
-    
 }
