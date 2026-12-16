@@ -78,3 +78,19 @@ Demo 3 -> Evaluacion de expresiones posfijas
 "4 0 /" -> IllegalArgumentException: División por cero
 "x" -> NumberFormatException: For input string: "x"
 ```
+## Ejercicios prácticos (paquete `stacks.exercises`)
+
+Se resolvieron 7 de los 12 ejercicios del material teórico (sección 3). Cada uno es una clase
+independiente con un método público `run()`, que ejecuta los casos del material y al menos un caso adicional.
+`StacksEjercicios` es la clase coordinadora: su constructor ejecuta los siete `run()`, y `App.java`
+solo instancia `StacksEjercicios`.
+
+| Ejercicio | Archivo | Descripción |
+|-----------|---------|-------------|
+| 3.02 | `StackEjercicio2.java`  | Inversión de caracteres con una pila |
+| 3.04 | `StackEjercicio4.java`  | Pila de capacidad fija (arreglo propio y excepciones) |
+| 3.05 | `StackEjercicio5.java`  | Conversión decimal a binario |
+| 3.08 | `StackEjercicio8.java`  | Diagnóstico de delimitadores |
+| 3.09 | `StackEjercicio9.java`  | Pila con consulta del mínimo en O(1) |
+| 3.11 | `StackEjercicio11.java` | Colisión de objetos |
+| 3.12 | `StackEjercicio12.java` | Temperaturas futuras (pila monótona, O(n)) |
